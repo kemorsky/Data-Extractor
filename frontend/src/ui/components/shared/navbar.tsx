@@ -1,8 +1,19 @@
 import "./shared.css";
 import LogoFull from "../../../assets/logo-full.svg"
 import Logo from "../../../assets/logo.svg"
+import { getUser, signIn } from "../../../api/api";
+import { useState } from "react";
+import type { User } from "../../../utils/types";
 
 export default function Navbar() {
+    const [ user, setUser ] = useState<User>();
+    
+    const handleGetUser = async () => {
+        const fetchedUser = await getUser();
+        setUser(fetchedUser);
+        console.log(user);
+    }
+    
     return (
         <nav className="nav">
             <header className="nav__header">
@@ -23,6 +34,10 @@ export default function Navbar() {
                     <span>Pipeline Tool</span>
                 </a>
             </article>
+            <section className="nav__user-section">
+                <button onClick={() => signIn()}>Sign In</button>
+                <button onClick={() => handleGetUser()}>Get User</button>
+            </section>
         </nav>
     )
 }

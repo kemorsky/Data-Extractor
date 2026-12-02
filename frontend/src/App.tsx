@@ -1,9 +1,9 @@
 import './App.css'
 import styles from './index.module.css';
 import "./assets/fonts/Webfonts/Balgruf.woff";
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import StatusTab from './ui/components/status-graph/status-tab'
-import type { LocationFilters, User } from './utils/types'
+import type { LocationFilters } from './utils/types'
 import LocationDrawer from './ui/components/drawer/drawer'
 import Filters from './ui/blocks/filter/filters';
 import { LocationsTab } from './ui/blocks/locations/locations-tab';
@@ -14,7 +14,6 @@ import { useLocation, useSearchParams } from 'react-router';
 import Footer from './ui/components/shared/footer';
 import Navbar from './ui/components/shared/navbar';
 import { Map } from './pages/map';
-import { signIn, getUser } from './api/api';
 
 export default function App() {
   const [_, setSearchParams] = useSearchParams();
@@ -51,38 +50,11 @@ export default function App() {
       filters.parentLocations, 
       filters.inhabitants,
   ));
-
-  const [ user, setUser ] = useState<User>();
-
-  const handleGetUser = async () => {
-    const user = await getUser();
-    setUser(user);
-    console.log(user);
-  }
   
   return (
     <main id="center">
-      <div className="main__navbar">
-        <Navbar />
-      </div>
+      <Navbar />
       <section className="main__wrapper">
-        <button onClick={() => signIn()}>Sign In</button>
-        <button onClick={() => handleGetUser()}>Get User</button>
-        {user && 
-          <div>
-            <p>{user.id}</p>
-            <p>{user.nickName}</p>
-            <p>{user.name}</p>
-            <p>{user.email}</p>
-          </div>
-        }
-        <Filters 
-          locations={locations}
-          filterResults={filterResults}
-          filters={filters} 
-          searchParams={searchParams} 
-          setSearchParams={setSearchParams}
-        />
         <Tabs.Root className={styles.Root} defaultValue="overview">
           <Tabs.List className={styles.List}>
             <Tabs.Tab className={styles.Tab} value="locations">
@@ -100,7 +72,14 @@ export default function App() {
             <Tabs.Indicator className={styles.Indicator} />
           </Tabs.List>
           <div className={styles.PanelViewport}>
-            <Tabs.Panel key={"locations"} className={styles.Panel} value="locations">
+            <Tabs.Panel key={"locations"} className={styles.Panel__Locations__Tab} value="locations">
+              <Filters 
+                locations={locations}
+                filterResults={filterResults}
+                filters={filters} 
+                searchParams={searchParams} 
+                setSearchParams={setSearchParams}
+              />
               <LocationsTab 
                 error={error}
                 isLoading={isLoading} 

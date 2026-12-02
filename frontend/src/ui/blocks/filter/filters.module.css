@@ -30,14 +30,22 @@
   }
 }
 
-.ButtonOpenFilter {
-  position: absolute;
-  top: 1rem;
-  left: 2rem;
+.ButtonOpenContainer {
+  min-height: 30px;
+  width: 100%;
+  padding: 1rem 0;
 
-  @media (max-width: 905px) {
-    left: 1rem;
+  @media (min-width: 905px) {
+    display: none;
   }
+}
+
+.ButtonOpenFilter {
+  gap: 0.25rem;
+}
+
+.ButtonOpenFilterText {
+
 }
 
 .ButtonOpenFilter[data-popup-open] {
@@ -45,29 +53,41 @@
 }
 
 .ButtonCloseContainer {
-  width: 18.45rem;
+  width: 19.45rem;
   background-color: var(--bg-light);
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   align-self: center;
-  padding: 1rem 2rem 1rem 1rem;
+  
+  z-index: 60;
+  
+  gap: 0.75rem;
+  align-items: start;
+  
+  padding: 1rem;
   pointer-events: auto;
   border-bottom: 1px solid var(--border);
 
   @media (max-width: 905px) {
-    width: 19.45rem;
     justify-content: flex-end;
     padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: auto;
   }
 }
 
 .ButtonClose {
+  grid-column: 2;
   gap: 0.25rem;
   z-index: 80;
+  margin-left: auto;
+  /* align-self: flex-end; */
 
-  @media (max-width: 905px) {
-    margin-left: 0;
+  @media (min-width: 906px) {
+    display: none;
   }
 }
 
@@ -103,6 +123,7 @@
 }
 
 .Viewport {
+  width: 100%;
   --viewport-padding: 0px;
   position: fixed;
   inset: 0;
@@ -115,10 +136,13 @@
 
 .Container {
   overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 18px;
+  padding: 1rem;
   scrollbar-width: thin;
   scrollbar-gutter: stable;
+
+  @media (max-width: 905px) {
+    overscroll-behavior: contain;
+  }
 }
 
 .Popup {
@@ -131,7 +155,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid white;
+  border-right: 1px solid var(--border);
   outline: 0;
   box-shadow: 0.25rem 0.25rem 0 rgb(0 0 0 / 12%);
   touch-action: auto;
@@ -165,4 +189,32 @@
   justify-content: flex-start;
   align-items: center;
   gap: 0.5rem;
+}
+
+
+@media (min-width: 906px) {
+  /* .ButtonOpenFilter,
+  .ButtonCloseContainer,
+  .Backdrop {
+    display: none;
+  } */
+
+  .Viewport {
+    width: 100%;
+    position: static;
+    inset: auto;
+    display: block;
+    min-height: auto;
+    pointer-events: none;
+  }
+
+  .Popup {
+    position: static;
+    height: auto;
+    border-right: 1px solid var(--border);
+    box-shadow: none;
+    transform: none !important;
+    transition: none;
+    z-index: auto;
+  }
 }

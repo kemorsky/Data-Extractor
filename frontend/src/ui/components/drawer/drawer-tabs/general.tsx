@@ -32,11 +32,21 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
             <ul className={styles.ListContainer}>
                 <div className={styles.ListsContainer}>
                     <li className={styles.LocationType}>
-                        <span className={styles.LocationText}>Type</span>
+                        <span className={styles.ListLabel}>Type</span>
                         <span className={styles.ListItemText}>{locationByName?.locationType}, {locationByName?.locationCategory}</span>
                     </li>
                     <section className={styles.List} style={{ flexDirection: "column"}}>
-                        <span className={styles.ListText}>Cells</span>
+                        <section style={{ display: "flex", gap: "0.5rem", alignItems: "center"}}>
+                            <span className={styles.ListLabel}>Cells</span>
+                            {(locationByName?.cells?.length ?? 0) > 3 &&
+                                <ShowMoreButton 
+                                    showState={showCells} 
+                                    setShowState={setShowCells} 
+                                    textTrue={"Show less"}
+                                    textFalse={"Show more"}
+                                />
+                            }
+                        </section>
                         <ul className={styles.ListArray}>
                             {visibleCells?.map((cell) => (
                                 <li key={cell.id} className={styles.ListArrayItem}>
@@ -48,14 +58,7 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                                     </span>
                                 </li>))
                             }
-                            {(locationByName?.cells?.length ?? 0) > 3 &&
-                                <ShowMoreButton 
-                                    showState={showCells} 
-                                    setShowState={setShowCells} 
-                                    textTrue={"Show less"}
-                                    textFalse={"Show more"}
-                                />
-                            }
+                            
                         </ul>
                     </section>
                 </div>
@@ -64,7 +67,17 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                     
                     {(locationByName?.inhabitingNpcs?.length ?? 0) > 0 && 
                         <section className={styles.List} style={{ flexDirection: "column"}}>
-                            <span className={styles.ListText}>Inhabitants</span>
+                            <section style={{ display: "flex", gap: "0.5rem", alignItems: "center"}}>
+                                <span className={styles.ListLabel}>Inhabitants</span>
+                                {(locationByName?.inhabitingNpcs?.length ?? 0) > 3 &&
+                                    <ShowMoreButton 
+                                        showState={showNpcs} 
+                                        setShowState={setShowNpcs} 
+                                        textTrue={"Show less"}
+                                        textFalse={"Show more"}
+                                    />
+                                }
+                            </section>
                             <ul className={styles.ListArray}>
                                 {visibleNpcs?.map((npc) => (
                                     <li key={npc.name} className={styles.ListArrayItem}>
@@ -83,15 +96,6 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                                     </li>
                                 ))
                                 }
-                            
-                                {(locationByName?.inhabitingNpcs?.length ?? 0) > 3 &&
-                                        <ShowMoreButton 
-                                            showState={showNpcs} 
-                                            setShowState={setShowNpcs} 
-                                            textTrue={"Show less"}
-                                            textFalse={"Show more"}
-                                        />
-                                    }
                             </ul>
                         </section>
                     }
@@ -109,7 +113,7 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                 </div>
                 {locationByName?.relatedQuestName !== "None" ? 
                     (   <li className={styles.ListItem}>
-                            <span className={styles.ListItemText}>Quest:</span>                                                                                    
+                            <span className={styles.ListLabel}>Quest:</span>                                                                                    
                             <a target="_blank" className={styles.ListItemLink} href={locationByName?.relatedQuestUrl}>
                                 {locationByName?.relatedQuestName}
                                 <FiExternalLink className={styles.ListItemLink} size={21}/>

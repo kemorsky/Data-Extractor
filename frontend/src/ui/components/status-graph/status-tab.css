@@ -6,20 +6,19 @@
     grid-auto-rows: auto;
     gap: 2rem;
     margin: 2rem 0 0 0;
-    padding: 0 1rem;
+    padding: 1rem;
+    place-items: center;
 }
 
 .graphTab__province-graph {
     max-width: 45rem;
     width: 100%;
-    place-self: center;
 }
 
 .graphTab__county-container {
     display: grid;
     grid-template-columns: auto auto;
     grid-auto-rows: auto;
-    place-items: center;
     gap: 3px;
     margin-bottom: 2rem;
 
@@ -29,19 +28,17 @@
 }
 
 .graphTab__county-graph {
+    max-width: 320px;
     width: 100%;
-    /* max-width: 350px; */
-    max-height: 400px;
+    max-height: 320px;
     height: 100%;
     grid-column: auto;
     grid-row: auto;
-
-    border: 3px solid white;
 }
 
 .graphTab__county-graph__doughnut {
-    margin: auto;
     padding: 1rem;
+    margin: auto;
 }
 
 @media (max-width: 740px) {

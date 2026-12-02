@@ -136,20 +136,20 @@ export default function LocationDrawer() {
                             <Tabs.Root className={tabsStyles.Root} defaultValue="overview">
                                 <Tabs.List className={tabsStyles.List}>
                                     <Tabs.Tab className={tabsStyles.Tab} value="general">
-                                        General
+                                        <button className={tabsStyles.Tab__Btn}>General</button>
                                         <div className={tabsStyles.Highlight} />
                                     </Tabs.Tab>
                                     <Tabs.Tab className={tabsStyles.Tab} value="implementation">
-                                        Implementation
+                                        <button className={tabsStyles.Tab__Btn}>Implementation</button>
                                         <div className={tabsStyles.Highlight} />
                                     </Tabs.Tab>
                                     <Tabs.Tab className={tabsStyles.Tab} value="betacomments">
-                                        Beta Comments
+                                        <button className={tabsStyles.Tab__Btn}>Beta Comments</button>
                                         <div className={tabsStyles.Highlight} />
                                     </Tabs.Tab>
                                     {parentLocationsCities.includes(locationByName?.parentLocation ?? "") && 
                                         <Tabs.Tab className={tabsStyles.Tab} value="parent-map">
-                                            Parent Map
+                                            <button className={tabsStyles.Tab__Btn}>Parent Map</button>
                                             <div className={tabsStyles.Highlight} />
                                         </Tabs.Tab>
                                     }

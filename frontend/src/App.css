@@ -20,11 +20,11 @@
 
 .main__navbar {
   width: 100%;
-  display: none;
+  
 }
 
 .main__wrapper {
-  max-width: 1198px;
+  max-width: 1634px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -38,6 +38,7 @@
 }
 
 #center {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

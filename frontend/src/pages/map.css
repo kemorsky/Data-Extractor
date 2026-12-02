@@ -3,7 +3,8 @@
 }
 
 .map__container {
-  width: 1166px;
+  max-width: 1166px;
+  width: 100%;
   height: 800px;
 }
 
@@ -11,12 +12,12 @@
   height: 100vh;
   max-width: 1200px;
   background-color: var(--bg-light);
-  border-radius: 0.5rem;
+  border-radius: 1rem;
 }
 
 .leaftlet-container {
   background-color: #e61313;
-  border-radius: 0.5rem;
+  border-radius: 1rem;
 }
 
 .custom-popup .leaflet-popup-content-wrapper {

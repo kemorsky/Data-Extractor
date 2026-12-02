@@ -4,8 +4,8 @@
 :root {
   interpolate-size: allow-keywords;
   /* --bg: #1c1c1c; */
-  --border: #3e5c76; /* hsl(45, 40%, 50%) */
-  --code-bg: #1f2028;
+  --border: #343A42; /* hsl(45, 40%, 50%) */
+  --code-bg: #1F2028;
   --shadow:
     rgba(206, 199, 199, 0.4) 0 10px 15px 1px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   --modern-shadow: 0 4px 6px -1px rgba(192, 192, 192, 0.1), 
@@ -13,13 +13,15 @@
                     0 0px 20px 0px rgba(192, 192, 192, 0.2);
 
   --bg: #0E0E0E;
-  --bg-light: #1a1a1a;
+  --bg-light: #161719;
   --bg-dark: #0E0E0E;
   --bg-dark-80: #2a2e38;
-  --table-row: #272727;
-  --table-row-hover: #494949;
-  --button-bg: rgb(40, 40, 40);
-  --button-bg-hover: #4e4e4e;
+  --bg-drawer: #191C21;
+  --bg-drawer-content: #22262D;
+  --table-row: #202226;
+  --table-row-hover: #30343B;
+  --button-bg: #292D33;
+  --button-bg-hover: #3A4049;
   --button-bg-active: #292929;
   /* --bg: hsl(220, 15%, 85%); */
   --highlight: oklch(1 0 278);
@@ -27,7 +29,7 @@
 
   /* Text */
   --text: #f1f1f1;
-  --text-muted: #d3d3d3;
+  --text-muted: #9299A3;
 
   /* Spacing */
   --sm: 0.5rem;
@@ -71,7 +73,7 @@ html {
 
 
 #root {
-  max-width: 1232px;
+  max-width: 1634px;
   width: 100%;
   margin: auto;
   text-align: center;
@@ -140,6 +142,7 @@ h1 {
     margin: 20px 0;
   }
 }
+
 h2 {
   font-size: 24px;
   line-height: 118%;
@@ -149,6 +152,7 @@ h2 {
     font-size: 20px;
   }
 }
+
 p {
   margin: 0;
 }
