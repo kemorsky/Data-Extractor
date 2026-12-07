@@ -43,10 +43,6 @@
   gap: 0.25rem;
 }
 
-.ButtonOpenFilterText {
-
-}
-
 .ButtonOpenFilter[data-popup-open] {
   display: none;
 }
@@ -86,7 +82,6 @@
   gap: 0.25rem;
   z-index: 80;
   margin-left: auto;
-  /* align-self: flex-end; */
 
   @media (min-width: 906px) {
     display: none;
@@ -196,12 +191,6 @@
 
 
 @media (min-width: 906px) {
-  /* .ButtonOpenFilter,
-  .ButtonCloseContainer,
-  .Backdrop {
-    display: none;
-  } */
-
   .Viewport {
     width: 100%;
     position: static;
