@@ -7,6 +7,8 @@ import ChevronLeft from "../../../assets/icons/chevron-left.svg";
 import ChevronRight from "../../../assets/icons/chevron-right.svg";
 import ChevronDoubleLeft from "../../../assets/icons/chevron-double-left.svg";
 import ChevronDoubleRight from "../../../assets/icons/chevron-double-right.svg";
+import { CardsButton, TableButton } from "../../components/shared/buttons";
+
 
 interface LocationTabProps {
     error: Error | null;
@@ -69,20 +71,9 @@ export const LocationsTab = memo(function LocationsTab (props: LocationTabProps)
         <div className="hero">
             <div className="location-card__container-view">
                 <section className="location-card__container-view__selects">
-                    
-                    <div className="location-card__container-view__selects-select">
-                        <span>View style: </span>
-                        <select 
-                            className="location-card__container-view__select"
-                            value={isTable ? "Table" : "Cards"}
-                            onChange={(e) => {
-                                setIsTable(e.target.value === "Table")
-                            }}
-                        >
-                            <option className="location-card__container-view__select__option" value="Cards">Cards</option>
-                            <option className="location-card__container-view__select__option" value="Table">Table</option>
-                        </select>
-                    </div>
+                    <CardsButton onClick={() => {setIsTable(false)}} />
+                        
+                    <TableButton onClick={() => {setIsTable(true)}}/>
                     
                     <div className="location-card__container-view__selects-select">
                         <span>Items per page: </span>

@@ -1,75 +1,105 @@
-* {
-    font-size: 0.875rem;
-}
-
 .betacomments-container {
+    max-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
     align-items: flex-start;
     gap: 0.25rem;
+    position: relative;
+    overflow-y: auto;
     /* border: 1px solid var(--border); */
 }
 
 .betacomments-container__header {
-    background-color: var(--bg-dark);
+    background-color: var(--bg-drawer-content);
     width: 100%;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
     text-align: left;
     border-radius: 0.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
 }
 
 .betacomments-container__header__cell {
     width: 100%;
-    max-width: 25%;
+    max-width: 30%;
     margin-right: auto;
+    font-size: 0.875rem;
     text-align: left;
     padding: 0.5rem;
+    font-weight: 600;
+    box-sizing: border-box;
 }
 
 .betacomment {
-    background-color: var(--bg-dark);
+    background-color: var(--bg-drawer-content);
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     border-radius: 0.25rem;
+    box-sizing: border-box;
 }
 
 .betacomment__cell {
     width: 100%;
-    max-width: 25%;
+    max-width: 30%;
     margin-right: auto;
     text-align: left;
     padding: 0.5rem;
     text-wrap: wrap;
     word-break: break-word;
+    box-sizing: border-box;
 }
 
 .betacomment__cell:nth-child(2), .betacomments-container__header__cell:nth-child(2) {
     width: 100%;
-    max-width: 15%;
+    max-width: 20%;
+    box-sizing: border-box;
 }
 
 .betacomment__cell:nth-child(3), .betacomments-container__header__cell:nth-child(3) {
     width: 100%;
-    max-width: 17%;
+    max-width: 50%;
+    box-sizing: border-box;
 }
 
 .betacomment__cell:nth-child(4), .betacomments-container__header__cell:nth-child(4) {
     width: 100%;
-    max-width: 45%;
+    max-width: 40%;
+    box-sizing: border-box;
 }
 
 .betacomment__cell__raw__ref {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 0.25rem;
+    box-sizing: border-box;
+}
 
-    @media (max-width: 620px) {
+@media (max-width: 750px) {
+    .betacomments-container__header {
+        display: none;
+    }
+    
+    .betacomment {
         flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.5rem;
+    }
+
+    .betacomment__cell, .betacomment__cell:nth-child(2), .betacomment__cell:nth-child(3), .betacomment__cell:nth-child(4) {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        font-size: 0.75rem;
+    }
+
+    .betacomment__cell__raw__ref {
+        justify-content: flex-start;
     }
 }

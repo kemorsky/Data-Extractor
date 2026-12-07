@@ -1,11 +1,41 @@
+.location-card__container-view__cards__btn {
+  background: transparent;
+  
+}
+
+.location-card__container-view__cards__btn__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.location-card__container-view__table__btn {
+  background: transparent;
+}
+
+.location-card__container-view__table__btn__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.clear-btn {
+  height: 24px;
+  background-color: transparent;
+  line-height: 1.5rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: var(--font-primary);
+  z-index: 60;
+}
+
 .show-more-btn {
   border: none;
   background-color: transparent;
-  font-size: 0.875rem;
   line-height: 20px;
   align-self: flex-start;
   font-weight: 500;
   text-decoration: underline;
+  text-underline-offset: 0.2rem;
   padding: 0;
 
   &:hover {
@@ -17,6 +47,7 @@
 
 .show-more-btn__text {
   margin-right: 0.25rem;
+  font-size: 0.825rem;
 }
 
 .show-more-filters-btn {
@@ -67,6 +98,7 @@
   font-size: 0.75rem;
   border-radius: 0.25rem;
   padding: 0.25rem 0.5rem;
+  z-index: 60;
 
   animation: fadeIn 150ms ease-in-out;
 }

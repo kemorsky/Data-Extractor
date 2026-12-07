@@ -1,18 +1,19 @@
 import "./filters.css";
 import styles from "./filters.module.css";
 import { useMemo, useState } from "react";
-import CheckboxGroup from "../../components/checkbox-group/checkbox-group";
+import { useMediaQuery } from "../../../hooks/useMediaQuery";
 import { getUniqueProperties } from "../../../utils/get-unique-properties";
 import type { LocationData, LocationFilters } from "../../../utils/types";
 import { getObjectCount } from "../../../utils/get-object-count";
 import Quest from "../../../assets/location-icons/Quest-Door.svg"
-import { Drawer } from "@base-ui/react";
 import HideFilters from '../../../assets/icons/hide-filters.svg';
 import NavbarMobile from "../../../ui/components/shared/navbar-mobile";
-import { useMediaQuery } from "../../../hooks/useMediaQuery";
 import Search from "../../../assets/icons/search.svg";
 import X from "../../../assets/icons/cross.svg"
 import FilterIcon from "../../../assets/icons/filter.svg"
+import { Drawer } from "@base-ui/react";
+import CheckboxGroup from "../../components/checkbox-group/checkbox-group";
+import { ClearButton } from "../../components/shared/buttons";
 
 interface FilterProps {
     locations: NoInfer<LocationData[]> | undefined
@@ -85,7 +86,6 @@ export default function Filters(props: FilterProps) {
     const statusCount = useMemo(() => getObjectCount(filterResults ?? [], "status"), [filterResults]);
     const inhabitantsCount = useMemo(() => getObjectCount(filterResults ?? [], "inhabitants"), [filterResults]);
 
-    
     const handleSearchSubmit = (e?: React.SyntheticEvent) => {
         e?.preventDefault();
 
@@ -245,13 +245,7 @@ export default function Filters(props: FilterProps) {
                                                 />
                                             
                                                 {searchInput.length > 0 && 
-                                                    <button 
-                                                        type="reset"
-                                                        className="location-card__container-view__clear-btn"
-                                                        onClick={() => {handleClearSearch()}}
-                                                    >
-                                                        Clear
-                                                    </button>
+                                                    <ClearButton onClick={() => {handleClearSearch()}} />
                                                 }
                                             </div>
                                             <div className="location-card__container-view__search-btn__container">
@@ -301,7 +295,7 @@ export default function Filters(props: FilterProps) {
                                                     onChange={toggleHasQuest}
                                                 />
                                                 <section style={{height: 30, width: 30, display: "flex", alignItems: "center", justifyContent: "center"}}>
-                                                    <img width={18} src={Quest} alt="Quest anchor icon" />
+                                                    <img width={16} src={Quest} alt="Quest anchor icon" />
                                                 </section> 
                                                 <span className="quest-checkbox__option-text">
                                                     Has Quest

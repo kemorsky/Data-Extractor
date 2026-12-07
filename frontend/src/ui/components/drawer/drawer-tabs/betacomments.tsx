@@ -15,9 +15,9 @@ export default function DrawerBetaCommentsTab(props: DrawerTabProps) {
                 <span className="betacomments-container__header__cell">
                     Cell
                 </span>
-                <span className="betacomments-container__header__cell">
+                {/* <span className="betacomments-container__header__cell">
                     FormKey
-                </span>
+                </span> */}
                 <span className="betacomments-container__header__cell">
                     Raw Reference
                 </span>
@@ -29,7 +29,7 @@ export default function DrawerBetaCommentsTab(props: DrawerTabProps) {
             {locationByName?.betacomments.map((betacomment) => (
                 <article key={betacomment.id} className="betacomment">
                     <span className="betacomment__cell">{betacomment.cell}</span>
-                    <span className="betacomment__cell">{betacomment.referenceFormKey}</span>
+                    {/* <span className="betacomment__cell">{betacomment.referenceFormKey}</span> */}
                     <span className="betacomment__cell betacomment__cell__raw__ref">
                         {betacomment.rawReference}
                         <CopyButton text={betacomment.rawReference} />

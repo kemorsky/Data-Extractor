@@ -30,9 +30,8 @@ export default function CheckboxGroup(props: CheckboxProps) {
             </legend> */}
             <header className="checkbox-group__header">
 
-            
                 {/* <span className="checkbox-group__legend">{props.title.toUpperCase()}</span> */}
-                {props.options.length > 3 &&
+                {props.options.length > 3 ? (
                     <ShowMoreFiltersButton 
                         title={props.title}
                         showState={showTypes} 
@@ -40,6 +39,11 @@ export default function CheckboxGroup(props: CheckboxProps) {
                         textTrue={"Show less"}
                         textFalse={"Show more"} 
                     />
+                ) : (
+                        <span className="checkbox-group__header__label">
+                            {props.title?.toUpperCase()}
+                        </span>
+                    )
                 }
             </header>
             {visibleOptions.map(option => (
@@ -53,7 +57,7 @@ export default function CheckboxGroup(props: CheckboxProps) {
                         checked={Array.isArray(props.selected) ? props.selected.includes(option) : props.selected}
                         onChange={() => props.onToggle(option)}
                     />
-                    <Icons text={option} />
+                    <Icons text={option} width={24} height={24}/>
                     <span className="checkbox-group__option-text">
                         ({props.counts[option] ?? 0})
                     </span>

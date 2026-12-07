@@ -30,12 +30,12 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
     return (
         <div className={styles.Content}>
             <ul className={styles.ListContainer}>
-                <div className={styles.ListsContainer}>
+                <div className={styles.ListContainerData}>
                     <li className={styles.LocationType}>
                         <span className={styles.ListLabel}>Type</span>
                         <span className={styles.ListItemText}>{locationByName?.locationType}, {locationByName?.locationCategory}</span>
                     </li>
-                    <section className={styles.List} style={{ flexDirection: "column"}}>
+                    <section className={styles.List} style={{ flexDirection: "column", gap: "0.25rem"}}>
                         <section style={{ display: "flex", gap: "0.5rem", alignItems: "center"}}>
                             <span className={styles.ListLabel}>Cells</span>
                             {(locationByName?.cells?.length ?? 0) > 3 &&
@@ -63,10 +63,10 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                     </section>
                 </div>
                 
-                <div className={styles.ListsContainer}>     
+                <div className={styles.ListContainerData}>     
                     
                     {(locationByName?.inhabitingNpcs?.length ?? 0) > 0 && 
-                        <section className={styles.List} style={{ flexDirection: "column"}}>
+                        <section className={styles.List} style={{ flexDirection: "column", gap: "0.25rem"}}>
                             <section style={{ display: "flex", gap: "0.5rem", alignItems: "center"}}>
                                 <span className={styles.ListLabel}>Inhabitants</span>
                                 {(locationByName?.inhabitingNpcs?.length ?? 0) > 3 &&
@@ -111,42 +111,45 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                         </li>
                     } */}
                 </div>
-                {locationByName?.relatedQuestName !== "None" ? 
-                    (   <li className={styles.ListItem}>
-                            <span className={styles.ListLabel}>Quest:</span>                                                                                    
-                            <a target="_blank" className={styles.ListItemLink} href={locationByName?.relatedQuestUrl}>
-                                {locationByName?.relatedQuestName}
-                                <FiExternalLink className={styles.ListItemLink} size={21}/>
-                            </a>
-                            
-                        </li>
-                    ) :
-                    (   <li className={styles.ListItem}>
-                            <span className={styles.ListItemText}>Quest Link:</span> 
-                            <span className={styles.ListItemText} style={{ fontStyle: "italic" }}>
-                                No quest matched
-                            </span>
-                        </li>
-                    )
-                }
-                {locationByName?.vikunjaLink !== "" ?
-                    (   <li className={styles.ListItem}>
-                            <span className={styles.ListItemText}>Vikunja Card:</span>                                 
-                            <a className={styles.ListItemLink} target="_blank" style={{ fontWeight: 600 }} href={locationByName?.vikunjaLink}>
+                <div className={styles.ListContainerLinks}>
+                    {locationByName?.relatedQuestName !== "None" ? 
+                        (   <li className={styles.ListItemLink}>
+                                <span className={styles.ListLabel}>Quest Link</span>                                                                                    
+                                <a target="_blank" className={styles.ListItemLinkAnchor} href={locationByName?.relatedQuestUrl}>
+                                    {locationByName?.relatedQuestName}
+                                    <FiExternalLink className={styles.ListItemLink} size={21}/>
+                                </a>
+                                
+                            </li>
+                        ) :
+                        (   <li className={styles.ListItemLink}>
+                                <span className={styles.ListLabel}>Quest Link</span> 
+                                <span className={styles.ListItemText} style={{ fontStyle: "italic" }}>
+                                    No quest matched
+                                </span>
+                            </li>
+                        )
+                    }
+                
+                    {locationByName?.vikunjaLink !== "" ?
+                        (   <li className={styles.ListItemLink}>
+                                <span className={styles.ListLabel}>Vikunja Card</span>                                 
+                                <a className={styles.ListItemLinkAnchor} target="_blank" style={{ fontWeight: 600 }} href={locationByName?.vikunjaLink}>
                                     <FiExternalLink className={styles.ListItemLinkIcon} size={21}/>
-                            </a>                              
-                        </li>
-                    ) : 
-                    (
-                        <li className={styles.ListItem} style={{ fontStyle: "italic" }}>
-                            <span className={styles.ListItemText}>Vikunja Link:</span>
-                            <span className={styles.ListItemText}>
-                                No claim card matched
-                            </span>
-                        </li>
-                    ) 
+                                </a>                              
+                            </li>
+                        ) : 
+                        (
+                            <li className={styles.ListItemLink} style={{ fontStyle: "italic" }}>
+                                <span className={styles.ListLabel}>Vikunja Link</span>
+                                <span className={styles.ListItemLinkAnchor}>
+                                    No claim card matched
+                                </span>
+                            </li>
+                        ) 
 
-                }
+                    }
+                </div>
             </ul>
 
             <div className={styles.NotesContainer}>

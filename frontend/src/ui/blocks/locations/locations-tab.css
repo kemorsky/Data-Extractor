@@ -48,15 +48,9 @@
 
 .location-card__container-view__select {
   background: var(--button-bg); 
-  
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 
-  box-shadow: 
-    0 4px 30px rgba(0, 0, 0, 0.1),           
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
-  padding: 0.25rem 0.5rem;
-  height: 42px;
+  padding: 0.5rem;
+  height: 38px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -67,17 +61,9 @@
   border-radius: 0.33rem;
   border: 1px solid transparent;
   position: relative;
-  /* outline: 1px solid transparent;
-  outline-offset: -5px;
-  outline-color: rgba(192, 192, 192, 0.25);
-  box-shadow: var(--modern-shadow);
 
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(16.8px);
-  -webkit-backdrop-filter: blur(16.8px); */
 
   @media (max-width: 1024px) {
-    font-size: 14px;
     height: 36px;
   }
 }

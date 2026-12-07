@@ -2,6 +2,8 @@ import "./buttons.css";
 import { useState } from "react";
 
 import { FiCopy } from "react-icons/fi";
+import { HiOutlineTableCells } from "react-icons/hi2";
+import { BsCardImage } from "react-icons/bs";
 import ChevronUp from "../../../assets/icons/chevron-up.svg";
 import ChevronDown from "../../../assets/icons/chevron-down.svg";
 
@@ -16,6 +18,34 @@ interface ButtonProps {
 
 interface CopyButtonProps {
     text: string;
+}
+
+export function CardsButton(props: ButtonProps) {
+    return (
+        <button className="location-card__container-view__cards__btn" onClick={props.onClick} >
+            <BsCardImage className="location-card__container-view__cards__btn__icon" />
+        </button>
+    )
+}
+
+export function TableButton(props: ButtonProps) {
+    return (
+        <button className="location-card__container-view__table__btn" onClick={props.onClick} >
+            <HiOutlineTableCells className="location-card__container-view__table__btn__icon"/>
+        </button>
+    )
+}                        
+
+export function ClearButton(props: ButtonProps) {
+    return (
+        <button 
+            type="reset"
+            className="clear-btn"
+            onClick={props.onClick}
+        >
+            Clear
+        </button>
+    )
 }
 
 export function ShowMoreButton(props: ButtonProps) {
