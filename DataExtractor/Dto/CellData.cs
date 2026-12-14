@@ -8,4 +8,5 @@ public class CellData
     public int? GridX { get; set; }
     public int? GridY { get; set; }
     public CellLootData Loot { get; set; } = new();
+    public CellIdleMarkerData Markers { get; set; } = new();
 }

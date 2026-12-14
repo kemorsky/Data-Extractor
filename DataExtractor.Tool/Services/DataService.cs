@@ -20,13 +20,15 @@ public class DataService : IDataService
     private readonly GoogleServices _googleServices;
     private readonly VikunjaServices _vikunjaServices;
     private readonly ILootService _lootServices;
+    private readonly IIdleMarkerService _idleMarkerServices;
     private readonly INpcService _npcServices;
 
-    public DataService(GoogleServices googleServices, VikunjaServices vikunjaServices, LootServices lootServices, NpcServices npcServices)
+    public DataService(GoogleServices googleServices, VikunjaServices vikunjaServices, LootServices lootServices, IdleMarkerServices idleMarkerServices, NpcServices npcServices)
     {
         _googleServices = googleServices;
         _vikunjaServices = vikunjaServices;
         _lootServices = lootServices;
+        _idleMarkerServices = idleMarkerServices;
         _npcServices = npcServices;
     }
 
@@ -190,6 +192,7 @@ public class DataService : IDataService
                 foreach (var cell in cellsForLocation)
                 {
                     var loot = _lootServices.AnalyzeCell(cell, linkCache);
+                    var markers = _idleMarkerServices.AnalyzeCell(cell, linkCache);
                     
                     // Console.WriteLine(
                     //     $"[LOOT CHECK] Cell={cell.FormKey} " +
@@ -202,7 +205,8 @@ public class DataService : IDataService
                         FormKey = cell.FormKey.ToString(),
                         GridX = cell.Grid?.Point.X,
                         GridY = cell.Grid?.Point.Y,
-                        Loot = loot
+                        Loot = loot,
+                        Markers = markers
                     });
 
                 betacommentsList = cellsForLocation

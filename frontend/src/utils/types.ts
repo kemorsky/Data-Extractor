@@ -29,6 +29,7 @@ export type CellData = {
   gridX: number;
   gridY: number;
   loot: Loot;
+  markers: Markers;
 }
 
 export type BetacommentData = {
@@ -41,6 +42,17 @@ export type BetacommentData = {
 
 export type Loot = {
   totalValue: number;
+}
+
+export type Markers = {
+  totalCount: string;
+  idleMarkers: IdleMarkers[];
+}
+
+export type IdleMarkers = {
+  markerFormKey: string;
+  markerEditorID: string;
+  markerCount: number;
 }
 
 export type NpcData = {

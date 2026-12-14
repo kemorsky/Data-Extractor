@@ -115,7 +115,8 @@ var googleServices = new GoogleServices();
 var vikunjaServices = new VikunjaServices();
 var lootServices = new LootServices();
 var npcServices = new NpcServices();
-var dataService = new DataService(googleServices, vikunjaServices, lootServices, npcServices);
+var idleMarkerServices = new IdleMarkerServices();
+var dataService = new DataService(googleServices, vikunjaServices, lootServices, idleMarkerServices, npcServices);
 
 // 4. Combine ESM + Google Sheet
 var locations =
