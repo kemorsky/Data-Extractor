@@ -21,15 +21,26 @@
 }
 
 .custom-popup .leaflet-popup-content-wrapper {
-  background: #222222;
+  background: var(--bg-dark-80);
   color: #ffffff;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   padding: 0.5rem;
-  box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+  box-shadow: var(--shadow-s);
+  position: relative;
+}
+
+.custom-popup .leaflet-popup-tip-container {
+  /* background: var(--bg-dark-80); */
+  position: absolute;
+  transform: rotate(90deg);
+
+  left: -0.5rem;
+  top: 50%;
 }
 
 .custom-popup .leaflet-popup-tip {
-  background: #222222;
+  background: var(--bg-dark-80);
+  z-index: 100;
 }
 
 .custom-popup .leaflet-popup-content {

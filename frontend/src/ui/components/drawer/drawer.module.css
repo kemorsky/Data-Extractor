@@ -357,9 +357,9 @@
   font-size: 0.75rem;
   background-color: var(--bg-drawer-content);
   padding: 0.25rem 0.5rem;
-  border-radius: 0.5rem;
-
-  box-shadow: rgba(26, 25, 25, 0.2) 0px 2px 8px 0px;
+  border-radius: 0.33rem;
+  box-shadow: var(--shadow-s);
+  /* box-shadow: rgba(26, 25, 25, 0.2) 0px 2px 8px 0px; */
   
 }
 
@@ -412,7 +412,8 @@
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 0.33rem;
-  box-shadow: inset 0 0 40px rgba(92, 64, 51, 0.2), 0 4px 10px rgba(0, 0, 0, 0.3);
+  /* box-shadow: inset 0 0 40px rgba(92, 64, 51, 0.2), 0 4px 10px rgba(0, 0, 0, 0.3); */
+  box-shadow: var(--shadow-s);
 }
 
 .NotesText > p {

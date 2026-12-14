@@ -9,7 +9,6 @@ import ChevronDoubleLeft from "../../../assets/icons/chevron-double-left.svg";
 import ChevronDoubleRight from "../../../assets/icons/chevron-double-right.svg";
 import { CardsButton, TableButton } from "../../components/shared/buttons";
 
-
 interface LocationTabProps {
     error: Error | null;
     isLoading: boolean;
@@ -71,9 +70,15 @@ export const LocationsTab = memo(function LocationsTab (props: LocationTabProps)
         <div className="hero">
             <div className="location-card__container-view">
                 <section className="location-card__container-view__selects">
-                    <CardsButton onClick={() => {setIsTable(false)}} />
+                    <CardsButton 
+                        onClick={() => {setIsTable(false)}} 
+                        style={{backgroundColor: isTable ? "" : "#292929"}}
+                    />
                         
-                    <TableButton onClick={() => {setIsTable(true)}}/>
+                    <TableButton 
+                        onClick={() => {setIsTable(true)}} 
+                        style={{backgroundColor: isTable ? "#292929" : ""}}
+                    />
                     
                     <div className="location-card__container-view__selects-select">
                         <span>Items per page: </span>

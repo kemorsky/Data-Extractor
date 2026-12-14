@@ -25,7 +25,7 @@
   border-radius: 0.33rem;
   border: 1px solid transparent;
   align-self: center;
-
+  
   @media (max-width: 905px) {
     grid-column: 1 / span 2;
   }

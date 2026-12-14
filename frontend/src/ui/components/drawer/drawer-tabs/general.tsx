@@ -142,7 +142,7 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                         (
                             <li className={styles.ListItemLink} style={{ fontStyle: "italic" }}>
                                 <span className={styles.ListLabel}>Vikunja Link</span>
-                                <span className={styles.ListItemLinkAnchor}>
+                                <span className={styles.ListItemText}>
                                     No claim card matched
                                 </span>
                             </li>

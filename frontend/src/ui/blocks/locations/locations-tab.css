@@ -61,6 +61,7 @@
   border-radius: 0.33rem;
   border: 1px solid transparent;
   position: relative;
+  box-shadow: var(--shadow-s);
 
 
   @media (max-width: 1024px) {

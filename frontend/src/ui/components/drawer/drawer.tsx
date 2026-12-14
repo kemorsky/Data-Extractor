@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router'
 import { Drawer } from "@base-ui/react/drawer";
 import styles from './drawer.module.css';
@@ -14,6 +14,7 @@ import Icons from "../shared/icons";
 import { Tabs } from '@base-ui/react/tabs';
 import DrawerGeneralTab from './drawer-tabs/general';
 import DrawerBetaCommentsTab from './drawer-tabs/betacomments';
+import DrawerImplementationTab from './drawer-tabs/implementation';
 
 export default function LocationDrawer() {
     const navigate = useNavigate();
@@ -70,6 +71,24 @@ export default function LocationDrawer() {
         setShowChildren(false);
         navigate(backgroundLocation ?? "/");
     };
+
+    const listRef = useRef<HTMLDivElement | null>(null);
+    const [canLeft, setCanLeft] = useState(false);
+    const [canRight, setCanRight] = useState(false);
+
+    const syncArrows = (el = listRef.current) => {
+        if (!el) return;
+        setCanLeft(el.scrollLeft > 1);
+        setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+    };
+
+    const setListEl = (el: HTMLDivElement | null) => {
+        listRef.current = el;
+        syncArrows(el);
+    };
+
+    const scrollTabs = (left: number) =>
+        listRef.current?.scrollBy({ left, behavior: "smooth" });
     
     return (
         <Drawer.Root swipeDirection="right" open={!!name} onOpenChange={(open) => {
@@ -134,29 +153,56 @@ export default function LocationDrawer() {
                             </div>
 
                             <Tabs.Root className={tabsStyles.Root} defaultValue="overview">
-                                <Tabs.List className={tabsStyles.List}>
-                                    <Tabs.Tab className={tabsStyles.Tab} value="general">
-                                        <button className={tabsStyles.Tab__Btn}>General</button>
-                                        <div className={tabsStyles.Highlight} />
-                                    </Tabs.Tab>
-                                    <Tabs.Tab className={tabsStyles.Tab} value="implementation">
-                                        <button className={tabsStyles.Tab__Btn}>Implementation</button>
-                                        <div className={tabsStyles.Highlight} />
-                                    </Tabs.Tab>
-                                    {(locationByName?.betacomments.length ?? 0) > 0 && 
-                                        <Tabs.Tab className={tabsStyles.Tab} value="betacomments">
-                                            <button className={tabsStyles.Tab__Btn}>Beta Comments</button>
+                                <div className={tabsStyles.Row}>
+                                    {canLeft && (
+                                        <button
+                                        type="button"
+                                        className={tabsStyles.ScrollBtn}
+                                        onClick={() => scrollTabs(-200)}
+                                        aria-label="Scroll tabs left"
+                                        >
+                                        ‹
+                                        </button>
+                                    )}
+                                    <Tabs.List 
+                                        ref={setListEl}
+                                        onScroll={() => syncArrows()} 
+                                        className={tabsStyles.List}
+                                        data-fade-left={canLeft || undefined}
+                                        data-fade-right={canRight || undefined}
+                                    >
+                                        <Tabs.Tab className={tabsStyles.Tab} value="general">
+                                            <button className={tabsStyles.Tab__Btn}>General</button>
                                             <div className={tabsStyles.Highlight} />
                                         </Tabs.Tab>
-                                    }
-                                    {parentLocationsCities.includes(locationByName?.parentLocation ?? "") && 
-                                        <Tabs.Tab className={tabsStyles.Tab} value="parent-map">
-                                            <button className={tabsStyles.Tab__Btn}>Parent Map</button>
+                                        <Tabs.Tab className={tabsStyles.Tab} value="implementation">
+                                            <button className={tabsStyles.Tab__Btn}>Implementation</button>
                                             <div className={tabsStyles.Highlight} />
                                         </Tabs.Tab>
-                                    }
-                                    <Tabs.Indicator className={tabsStyles.Indicator} />
-                                </Tabs.List>
+                                        {(locationByName?.betacomments.length ?? 0) > 0 && 
+                                            <Tabs.Tab className={tabsStyles.Tab} value="betacomments">
+                                                <button className={tabsStyles.Tab__Btn}>Beta Comments</button>
+                                                <div className={tabsStyles.Highlight} />
+                                            </Tabs.Tab>
+                                        }
+                                        {parentLocationsCities.includes(locationByName?.parentLocation ?? "") && 
+                                            <Tabs.Tab className={tabsStyles.Tab} value="parent-map">
+                                                <button className={tabsStyles.Tab__Btn}>Parent Map</button>
+                                                <div className={tabsStyles.Highlight} />
+                                            </Tabs.Tab>
+                                        }
+                                        <Tabs.Indicator className={tabsStyles.Indicator} />
+                                    </Tabs.List>
+
+                                    {canRight && (
+                                        <button
+                                            type="button"
+                                            className={tabsStyles.ScrollBtn}
+                                            onClick={() => scrollTabs(200)}
+                                            aria-label="Scroll tabs right"
+                                        > N </button>
+                                    )}
+                                </div>
                                 
                                 {/* Tabs content render window */}
                                 <div className={tabsStyles.PanelViewport}>
@@ -164,7 +210,7 @@ export default function LocationDrawer() {
                                         <DrawerGeneralTab locationByName={locationByName} />
                                     </Tabs.Panel>
                                     <Tabs.Panel key={"implementation"} className={tabsStyles.Panel} value="implementation">
-                                        <span>Implementation</span>
+                                        <DrawerImplementationTab locationByName={locationByName}/>
                                     </Tabs.Panel>
                                     <Tabs.Panel key={"betacomments"} className={tabsStyles.Panel} value="betacomments">
                                         <DrawerBetaCommentsTab locationByName={locationByName} />

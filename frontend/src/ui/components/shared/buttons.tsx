@@ -2,8 +2,10 @@ import "./buttons.css";
 import { useState } from "react";
 
 import { FiCopy } from "react-icons/fi";
-import { HiOutlineTableCells } from "react-icons/hi2";
-import { BsCardImage } from "react-icons/bs";
+// import { HiOutlineTableCells } from "react-icons/hi2";
+// import { BsCardImage } from "react-icons/bs";
+import Cards from "../../../assets/icons/cards-icon.svg";
+import Rows from "../../../assets/icons/rows.svg";
 import ChevronUp from "../../../assets/icons/chevron-up.svg";
 import ChevronDown from "../../../assets/icons/chevron-down.svg";
 
@@ -12,6 +14,7 @@ interface ButtonProps {
     textTrue?: string,
     textFalse?: string;
     onClick?: () => void
+    style?: React.CSSProperties
     showState?: boolean;
     setShowState?: (value: React.SetStateAction<boolean>) => void;
 }
@@ -22,16 +25,18 @@ interface CopyButtonProps {
 
 export function CardsButton(props: ButtonProps) {
     return (
-        <button className="location-card__container-view__cards__btn" onClick={props.onClick} >
-            <BsCardImage className="location-card__container-view__cards__btn__icon" />
+        <button className="location-card__container-view__cards__btn" onClick={props.onClick} style={props.style}>
+            <img src={Cards} className="location-card__container-view__cards__btn__icon"/>
+            {/* <BsCardImage className="location-card__container-view__cards__btn__icon" /> */}
         </button>
     )
 }
 
 export function TableButton(props: ButtonProps) {
     return (
-        <button className="location-card__container-view__table__btn" onClick={props.onClick} >
-            <HiOutlineTableCells className="location-card__container-view__table__btn__icon"/>
+        <button className="location-card__container-view__table__btn" onClick={props.onClick} style={props.style}>
+            <img src={Rows} className="location-card__container-view__table__btn__icon"/>
+            {/* <HiOutlineTableCells className="location-card__container-view__table__btn__icon"/> */}
         </button>
     )
 }                        

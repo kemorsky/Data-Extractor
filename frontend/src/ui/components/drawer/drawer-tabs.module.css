@@ -6,7 +6,25 @@
   /* max-height: 100vh; */
 }
 
+.Row {
+  display: flex;
+  align-items: center;
+}
+
+.ScrollBtn {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border-radius: 100%;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .List {
+  --fade-left: 0%;
+  --fade-right: 100%;
+
   display: flex;
   position: relative;
   z-index: 1;
@@ -14,6 +32,24 @@
   overflow-x: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
+
+  
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) var(--fade-left),
+    rgba(0, 0, 0, 1) var(--fade-right),
+    rgba(0, 0, 0, 0) 100%
+  );
+
+}
+
+.List[data-fade-left] {
+  --fade-left: 15%;
+}
+
+.List[data-fade-right] {
+  --fade-right: 85%;
 }
 
 .List::-webkit-scrollbar {
@@ -59,6 +95,7 @@
     border-radius: 0.33rem;
     border-bottom: 1px solid transparent;
     background-color: var(--bg-drawer-content);
+    box-shadow: var(--shadow-s);
     z-index: 2;
 
     .Tab__Btn {

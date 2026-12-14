@@ -106,6 +106,7 @@
   transition-property: translate, width;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  
 
   /* Shared corner styling */
   &::before,
