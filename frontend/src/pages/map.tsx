@@ -24,7 +24,7 @@ const getMarkerIcon = (locationType: string) => {
             iconUrl: icon,
             iconSize: [24, 24],
             iconAnchor: [12, 18],
-            popupAnchor: [1, -34],
+            popupAnchor: [0, -18],
         });
     }
 
@@ -32,7 +32,7 @@ const getMarkerIcon = (locationType: string) => {
         iconUrl,
         iconSize: [24, 24],
         iconAnchor: [12, 18],
-        popupAnchor: [1, -34],
+        popupAnchor: [0, -18],
     });
 };
 

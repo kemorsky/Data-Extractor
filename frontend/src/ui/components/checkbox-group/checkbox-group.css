@@ -67,7 +67,10 @@
 }
 
 .checkbox-group__option-text {
+    margin-left: auto;
+    transform: translateX(-0.125rem);
     line-height: 1.5rem;
+    color: var(--text-muted);
 }
 
 .checkbox-group__option__checkbox {
@@ -78,8 +81,34 @@
     cursor: pointer;
     background-color: #eee;
     margin-right: 0.25rem;
+}
 
-    &:checked {
-        
+.checkbox-group__extra {
+    width: 100%;
+    display: grid;
+    gap: 0.25rem;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+        grid-template-rows 300ms ease,
+        opacity 250ms ease;
+}
+
+.checkbox-group__extra.expanded {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.checkbox-group__extra-inner {
+    overflow: hidden;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .checkbox-group__extra {
+        transition: none;
     }
 }

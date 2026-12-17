@@ -133,8 +133,6 @@ export default function Filters(props: FilterProps) {
         .sort()
     });
 
-    console.log(allFilters)
-
     const toggleFilter = (
         category: Exclude<keyof LocationFilters, "hasAQuest">,
         value: string

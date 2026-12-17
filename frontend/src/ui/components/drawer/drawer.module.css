@@ -245,6 +245,8 @@
 }
 
 .ListContainerData {
+  width: 100%;
+  max-width: 30rem;
   display: flex;
   gap: 3rem;
 
@@ -298,12 +300,16 @@
   }
 }
 
+.ListItemText {
+  text-align: left;
+}
+
 .ListItemLink {
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
   flex-direction: column;
-  /* gap: 3rem; */
+  text-align: left;
   gap: 0.25rem;
   position: relative;
 }
@@ -465,7 +471,7 @@
   }
 
   .ListItemText, .ListItemLink {
-    /* min-width: 6rem; */
+    /* min-width: 16rem; */
     font-size: 0.875rem;
     text-align: left;
   }

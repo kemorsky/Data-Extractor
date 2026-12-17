@@ -224,7 +224,6 @@
   .location-card__container-view__selects {
     /* font-size: 0.875rem; */
      margin: 0;
-     flex-direction: column;
   }
 
   .location-card__table-container__header-row__cell{

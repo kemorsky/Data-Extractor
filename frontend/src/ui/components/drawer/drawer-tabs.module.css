@@ -19,6 +19,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 50;
+  
+}
+
+.ScrollBtnNext {
+  position: absolute;
+  right: 1rem;
+}
+
+.ScrollBtnPrev {
+  position: absolute;
+  left: 1rem;
 }
 
 .List {

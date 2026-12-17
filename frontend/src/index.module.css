@@ -69,6 +69,11 @@
   color: oklch(67.64% 0.00008 271.152);
   border-radius: 0.25rem;
   font-size: 0.875rem;
+  box-sizing: border-box;
+  padding: 0.25rem;
+  cursor: pointer;
+  border-radius: 0.33rem;
+  transition: var(--button-colors);
 
   &:hover {
     color: white;

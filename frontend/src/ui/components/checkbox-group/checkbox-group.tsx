@@ -15,10 +15,6 @@ type CheckboxProps = {
 export default function CheckboxGroup(props: CheckboxProps) {
     const [showTypes, setShowTypes] = useState(false);
 
-    const visibleOptions = showTypes
-        ? props.options
-        : props.options.slice(0, 3);
-
     return (
         <fieldset className="checkbox-group">
             {/* <legend 
@@ -46,7 +42,7 @@ export default function CheckboxGroup(props: CheckboxProps) {
                     )
                 }
             </header>
-            {visibleOptions.map(option => (
+            {props.options.slice(0, 3).map(option => (
                 <label key={option} 
                     className="checkbox-group__option"
                     style={{color: props.counts[option] === undefined ? "gray" : undefined}}
@@ -59,20 +55,33 @@ export default function CheckboxGroup(props: CheckboxProps) {
                     />
                     <Icons text={option} width={24} height={24}/>
                     <span className="checkbox-group__option-text">
-                        ({props.counts[option] ?? 0})
+                        {props.counts[option] ?? 0}
                     </span>
-                    {/* <span className="checkbox-group__option-text">{option} {props.selected.length} </span> */}
                 </label>
                 ))
             }
-            {/* {props.options.length > 3 &&
-                <ShowMoreButton 
-                    showState={showTypes} 
-                    setShowState={setShowTypes}
-                    textTrue={"Show less"}
-                    textFalse={"Show more"} 
-                />
-            } */}
+            <div className={`checkbox-group__extra ${showTypes ? "expanded" : ""}`}>
+                <div className="checkbox-group__extra-inner">
+                    {props.options.slice(3).map(option => (
+                        <label key={option} className="checkbox-group__option">
+                            <input
+                                type="checkbox"
+                                className="checkbox-group__option__checkbox"
+                                checked={
+                                    Array.isArray(props.selected)
+                                        ? props.selected.includes(option)
+                                        : props.selected
+                                }
+                                onChange={() => props.onToggle(option)}
+                            />
+                            <Icons text={option} width={24} height={24} />
+                            <span className="checkbox-group__option-text">
+                                {props.counts[option] ?? 0}
+                            </span>
+                        </label>
+                    ))}
+                </div>
+            </div>
         </fieldset>
     )
 }

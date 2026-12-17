@@ -58,15 +58,15 @@ export default function App() {
         <Tabs.Root className={styles.Root} defaultValue="overview">
           <Tabs.List className={styles.List}>
             <Tabs.Tab className={styles.Tab} value="locations">
-              <button className={styles.Tab__Btn}>Locations</button>
+              <span className={styles.Tab__Btn}>Locations</span>
               <div className={styles.Highlight} />
             </Tabs.Tab>
             <Tabs.Tab className={styles.Tab} value="graphs">
-              <button className={styles.Tab__Btn}>Graphs</button>
+              <span className={styles.Tab__Btn}>Graphs</span>
               <div className={styles.Highlight} />
             </Tabs.Tab>
             <Tabs.Tab className={styles.Tab} value="map">
-              <button className={styles.Tab__Btn}>Map</button>
+              <span className={styles.Tab__Btn}>Map</span>
               <div className={styles.Highlight} />
             </Tabs.Tab>
             <Tabs.Indicator className={styles.Indicator} />

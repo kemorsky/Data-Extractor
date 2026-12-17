@@ -1,4 +1,5 @@
 import styles from '../drawer.module.css';
+import "./general.css";
 import{ useState } from 'react';
 import parse from 'html-react-parser';
 import type { LocationData } from '../../../../utils/types';
@@ -15,14 +16,6 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
     const [ showCells, setShowCells ] = useState(false);
     const [ showNpcs, setShowNpcs ] = useState(false);
 
-    const visibleCells = showCells
-        ? locationByName?.cells
-        : locationByName?.cells.slice(0, 3);
-
-    const visibleNpcs = showNpcs
-        ? locationByName?.inhabitingNpcs
-        : locationByName?.inhabitingNpcs.slice(0, 3);
-
     const rawNotes = locationByName?.notes && locationByName?.notes !== "None" 
         ? locationByName?.notes
         : "<p>No description available.</p>";
@@ -35,8 +28,8 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                         <span className={styles.ListLabel}>Type</span>
                         <span className={styles.ListItemText}>{locationByName?.locationType}, {locationByName?.locationCategory}</span>
                     </li>
-                    <section className={styles.List} style={{ flexDirection: "column", gap: "0.25rem"}}>
-                        <section style={{ display: "flex", gap: "0.5rem", alignItems: "center"}}>
+                    <section className={styles.List} style={{ flexDirection: "column", gap: "0"}}>
+                        <section style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginBottom: "0.25rem"}}>
                             <span className={styles.ListLabel}>Cells</span>
                             {(locationByName?.cells?.length ?? 0) > 3 &&
                                 <ShowMoreButton 
@@ -48,7 +41,7 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                             }
                         </section>
                         <ul className={styles.ListArray}>
-                            {visibleCells?.map((cell) => (
+                            {locationByName?.cells.slice(0, 3).map((cell) => (
                                 <li key={cell.id} className={styles.ListArrayItem}>
                                     <span className={styles.ListItemText}>
                                         {cell.editorID} 
@@ -58,16 +51,31 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                                     </span>
                                 </li>))
                             }
-                            
                         </ul>
+                        <div className={`list__extra ${showCells ? "expanded" : ""}`}>
+                            <div className="list__extra-inner">
+                                {locationByName?.cells.slice(3)?.map((cell) => (
+                                    <li key={cell.id} className={styles.ListArrayItem}>
+                                        <span className={styles.ListItemText}>
+                                            {cell.editorID} 
+                                            {cell.gridX !== null && cell.gridY !== null &&
+                                                ` (${cell.gridX}, ${cell.gridY})`
+                                            }
+                                        </span>
+                                    </li>
+                                ))
+                                }
+                            </div>
+                        </div>
+                        
                     </section>
                 </div>
                 
                 <div className={styles.ListContainerData}>     
                     
                     {(locationByName?.inhabitingNpcs?.length ?? 0) > 0 && 
-                        <section className={styles.List} style={{ flexDirection: "column", gap: "0.25rem"}}>
-                            <section style={{ display: "flex", gap: "0.5rem", alignItems: "center"}}>
+                        <section className={styles.List} style={{ flexDirection: "column", gap: "0"}}>
+                            <section style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginBottom: "0.25rem"}}>
                                 <span className={styles.ListLabel}>Inhabitants</span>
                                 {(locationByName?.inhabitingNpcs?.length ?? 0) > 3 &&
                                     <ShowMoreButton 
@@ -79,11 +87,11 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                                 }
                             </section>
                             <ul className={styles.ListArray}>
-                                {visibleNpcs?.map((npc) => (
+                                {locationByName?.inhabitingNpcs.slice(0, 3)?.map((npc) => (
                                     <li key={npc.name} className={styles.ListArrayItem}>
                                         <span className={styles.ListItemText}>
                                             {npc.url !== "" ? (
-                                                <a target="_blank" style={{ fontWeight: 600 }} href={npc.url}>
+                                                <a target="_blank" className="npc__link" href={npc.url}>
                                                     {npc.name}
                                                 </a>
                                                 ) : (
@@ -97,6 +105,27 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                                 ))
                                 }
                             </ul>
+                            <div className={`list__extra ${showNpcs ? "expanded" : ""}`}>
+                                <div className="list__extra-inner">
+                                    {locationByName?.inhabitingNpcs.slice(3)?.map((npc) => (
+                                        <li key={npc.name} className={styles.ListArrayItem}>
+                                            <span className={styles.ListItemText}>
+                                                {npc.url !== "" ? (
+                                                    <a target="_blank" className="npc__link" href={npc.url}>
+                                                        {npc.name}
+                                                    </a>
+                                                    ) : (
+                                                        <span style={{ fontWeight: 600 }}>
+                                                            {npc.name}
+                                                        </span>
+                                                    )
+                                                }
+                                            </span>
+                                        </li>
+                                    ))
+                                    }
+                                </div>
+                            </div>
                         </section>
                     }
                     {/* {(locationByName?.inhabitants?.length ?? 0) > 0 && 
