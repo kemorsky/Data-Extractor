@@ -51,17 +51,17 @@
     rgba(0, 0, 0, 0) 0%,
     rgba(0, 0, 0, 1) var(--fade-left),
     rgba(0, 0, 0, 1) var(--fade-right),
-    rgba(0, 0, 0, 0) 100%
+    rgba(0, 0, 0, 0) 90%
   );
 
 }
 
 .List[data-fade-left] {
-  --fade-left: 15%;
+  --fade-left: 35%;
 }
 
 .List[data-fade-right] {
-  --fade-right: 85%;
+  --fade-right: 70%;
 }
 
 .List::-webkit-scrollbar {
@@ -131,6 +131,11 @@
   color: oklch(67.64% 0.00008 271.152);
   border-radius: 0.25rem;
   font-size: 0.875rem;
+  box-sizing: border-box;
+  padding: 0.25rem;
+  cursor: pointer;
+  border-radius: 0.33rem;
+  transition: var(--button-colors);
 
   &:hover {
     color: white;

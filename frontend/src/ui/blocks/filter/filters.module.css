@@ -198,7 +198,7 @@
 
   .Popup {
     position: static;
-    height: auto;
+    height: 100%;
     border-right: 1px solid var(--border);
     box-shadow: none;
     transform: none !important;

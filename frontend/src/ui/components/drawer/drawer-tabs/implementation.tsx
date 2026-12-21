@@ -9,8 +9,6 @@ interface DrawerTabProps {
 export default function DrawerImplementationTab(props: DrawerTabProps) {
     const { locationByName } = props;
 
-    console.log(locationByName)
-
     return (
         <div className={styles.Content}>
             <div className={styles.ListContainerData}>
@@ -32,7 +30,7 @@ export default function DrawerImplementationTab(props: DrawerTabProps) {
                                     
                                         <article className="cell__container__content__list__markers__row">
                                             {cell.markers.idleMarkers.map((marker) => (
-                                                <article className="cell__container__content__list__row">
+                                                <article key={marker.markerFormKey} className="cell__container__content__list__row">
                                                     <span className="marker__editorID">{marker.markerEditorID} </span>
                                                     <span className="marker__count">({marker.markerCount})</span>
                                                 </article>

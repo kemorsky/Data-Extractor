@@ -9,6 +9,8 @@ import Status from '../shared/status';
 import { locationByNameQueryOptions, locationsQueryOptions } from "../../../queries/locationQueryOptions";
 import type { LocationData } from '../../../utils/types';
 import X from "../../../assets/icons/cross.svg"
+import ChevronLeft from "../../../assets/icons/chevron-left.svg"
+import ChevronRight from "../../../assets/icons/chevron-right.svg"
 import DrawerCityMap from '../shared/drawer-city-map';
 import Icons from "../shared/icons";
 import { Tabs } from '@base-ui/react/tabs';
@@ -27,8 +29,6 @@ export default function LocationDrawer() {
         ...locationByNameQueryOptions(name ?? ""),
         enabled: !!name,
     });
-
-    console.log(locationByName);
 
     const [ showChildren, setShowChildren ] = useState(false);
 
@@ -121,7 +121,6 @@ export default function LocationDrawer() {
                                         onClick={() => { handleClick() }} 
                                         style={{ minWidth: "2rem", cursor: "pointer", position: "relative" }}
                                     >
-                                        
                                         {locationByName?.parentLocation} *
                                         {locationByName?.region !== "None" && `, ${locationByName?.region}`}                                                                                             
                                     </span>
@@ -131,8 +130,7 @@ export default function LocationDrawer() {
                                             <span key={child.id}>{child.name}</span>
                                         ))}
                                     </section>
-
-                                    
+                            
                                 </section>
                                  
                                 <section className={styles.ListKeywords}>
@@ -144,11 +142,8 @@ export default function LocationDrawer() {
                             </article>
 
                             <div className={styles.Actions}>                 
-                                <Drawer.Close 
-                                    className={styles.Button}
-                                    // onClick={() => { setShowCells(false); setShowNpcs(false); }} 
-                                >
-                                    <img src={X} width={22} height={22} />
+                                <Drawer.Close className={styles.Button}>
+                                    <img src={X} width={18} height={18} />
                                 </Drawer.Close>               
                             </div>
 
@@ -156,12 +151,12 @@ export default function LocationDrawer() {
                                 <div className={tabsStyles.Row}>
                                     {canLeft && (
                                         <button
-                                        type="button"
-                                        className={tabsStyles.ScrollBtn}
-                                        onClick={() => scrollTabs(-200)}
-                                        aria-label="Scroll tabs left"
+                                            type="button"
+                                            className={`${tabsStyles.ScrollBtn} ${tabsStyles.ScrollBtnPrev}`}
+                                            onClick={() => scrollTabs(-200)}
+                                            aria-label="Scroll tabs left"
                                         >
-                                        ‹
+                                        <img src={ChevronLeft} width={18} height={18} />
                                         </button>
                                     )}
                                     <Tabs.List 
@@ -172,22 +167,22 @@ export default function LocationDrawer() {
                                         data-fade-right={canRight || undefined}
                                     >
                                         <Tabs.Tab className={tabsStyles.Tab} value="general">
-                                            <button className={tabsStyles.Tab__Btn}>General</button>
+                                            <span className={tabsStyles.Tab__Btn}>General</span>
                                             <div className={tabsStyles.Highlight} />
                                         </Tabs.Tab>
                                         <Tabs.Tab className={tabsStyles.Tab} value="implementation">
-                                            <button className={tabsStyles.Tab__Btn}>Implementation</button>
+                                            <span className={tabsStyles.Tab__Btn}>Implementation</span>
                                             <div className={tabsStyles.Highlight} />
                                         </Tabs.Tab>
                                         {(locationByName?.betacomments.length ?? 0) > 0 && 
                                             <Tabs.Tab className={tabsStyles.Tab} value="betacomments">
-                                                <button className={tabsStyles.Tab__Btn}>Beta Comments</button>
+                                                <span className={tabsStyles.Tab__Btn}>Beta Comments</span>
                                                 <div className={tabsStyles.Highlight} />
                                             </Tabs.Tab>
                                         }
                                         {parentLocationsCities.includes(locationByName?.parentLocation ?? "") && 
                                             <Tabs.Tab className={tabsStyles.Tab} value="parent-map">
-                                                <button className={tabsStyles.Tab__Btn}>Parent Map</button>
+                                                <span className={tabsStyles.Tab__Btn}>Parent Map</span>
                                                 <div className={tabsStyles.Highlight} />
                                             </Tabs.Tab>
                                         }
@@ -197,10 +192,11 @@ export default function LocationDrawer() {
                                     {canRight && (
                                         <button
                                             type="button"
-                                            className={tabsStyles.ScrollBtn}
+                                            className={`${tabsStyles.ScrollBtn} ${tabsStyles.ScrollBtnNext}`}
                                             onClick={() => scrollTabs(200)}
                                             aria-label="Scroll tabs right"
-                                        > N </button>
+                                        > <img src={ChevronRight} width={18} height={18} /> 
+                                        </button>
                                     )}
                                 </div>
                                 

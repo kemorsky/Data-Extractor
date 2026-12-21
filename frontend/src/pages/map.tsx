@@ -139,9 +139,9 @@ export const Map = (props: MapProps) => {
                                     <Popup className="custom-popup"> 
                                         <h3 className="location-name">{loc.name}</h3>
                                         <p>{loc.parentLocation}</p>
-                                        <small style={{ color: '#999' }}>
-                                            Cell: {locationOrigin.editorID} <br></br>
-                                            Grid: ({locationOrigin.gridX}, {locationOrigin.gridY})
+                                        <small className="location-data" style={{ color: '#999' }}>
+                                            <span className="location-data__cell">Cell: {locationOrigin.editorID} <br></br></span>
+                                            <span className="location-data__grid">Grid: ({locationOrigin.gridX}, {locationOrigin.gridY})</span>
                                         </small>
                                         <button className="location-open-button" onClick={() => {handleClickName(loc.name)}}>
                                             View

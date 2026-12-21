@@ -163,7 +163,7 @@ export default function DrawerGeneralTab(props: DrawerTabProps) {
                     {locationByName?.vikunjaLink !== "" ?
                         (   <li className={styles.ListItemLink}>
                                 <span className={styles.ListLabel}>Vikunja Card</span>                                 
-                                <a className={styles.ListItemLinkAnchor} target="_blank" style={{ fontWeight: 600 }} href={locationByName?.vikunjaLink}>
+                                <a className={styles.ListItemLinkAnchor} target="_blank" href={locationByName?.vikunjaLink}>
                                     <FiExternalLink className={styles.ListItemLinkIcon} size={21}/>
                                 </a>                              
                             </li>
