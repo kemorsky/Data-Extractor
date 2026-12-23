@@ -5,7 +5,6 @@
 .map__container {
   max-width: 1166px;
   width: 100%;
-  min-height: 800px;
 }
 
 .map {
@@ -15,7 +14,7 @@
   border-radius: 1rem;
 }
 
-.leaftlet-container {
+.leaflet-container {
   background-color: #e61313;
   border-radius: 1rem;
 }

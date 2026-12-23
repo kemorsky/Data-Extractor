@@ -1,6 +1,6 @@
 import "./map.css";
 import { type LocationData } from "../utils/types"
-import { MapContainer, ImageOverlay, Marker, Popup } from 'react-leaflet';
+import { MapContainer, ImageOverlay, Marker, Popup, useMapEvents, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import map from "../assets/map/Cyrodiil-Map-5055x3456.webp";
 import Icons from "../ui/components/shared/icons";
@@ -55,6 +55,56 @@ function gridToLeaflet(gridX: number, gridY: number): L.LatLngTuple {
     const finalLeafletY = ORIGIN_LEAFLET_Y - (CELL_SIZE_PX / 2) + (gridY * CELL_SIZE_PX);
 
     return [finalLeafletY, finalLeafletX];
+}
+
+const PopupBoundaryHandle = () => {
+    const map = useMap();
+    
+    useMapEvents({
+        popupopen(e) {
+            const popup = e.popup;
+            const popupEl = popup.getElement();
+            const mapEl = map.getContainer();
+
+            if (!popupEl || !mapEl) return;
+
+            const padding = 8;
+            const markerOffset = 18;
+
+            popup.options.offset = L.point(0, 0);
+            popup.update();
+
+            requestAnimationFrame(() => {
+                const popupRect = popupEl.getBoundingClientRect();
+                const mapRect = mapEl.getBoundingClientRect();
+
+                let offsetX = 0;
+                let offsetY = 0;
+
+                if (popupRect.top < mapRect.top + padding) {
+                    offsetY = popupRect.height + markerOffset;
+                }
+                else if (popupRect.bottom > mapRect.bottom - padding) {
+                    // Open above marker
+                    offsetY = -(popupRect.height + markerOffset);
+                }
+
+                if (popupRect.left < mapRect.left + padding) {
+                    offsetX = mapRect.left + padding - popupRect.left;
+                } 
+                else if (popupRect.right > mapRect.right - padding) {
+                    offsetX = mapRect.right - padding - popupRect.right;
+                }
+
+                if (offsetX !== 0 || offsetY !== 0) {
+                    popup.options.offset = L.point(offsetX, offsetY);
+                    popup.update();
+                }
+            })
+        }
+    })
+
+    return null;
 }
 
 // const MapControls = ({ onZoomChange }: {
@@ -114,6 +164,7 @@ export const Map = (props: MapProps) => {
                     
                 >
                     {/* <MapControls onZoomChange={setZoom} /> */}
+                    <PopupBoundaryHandle />
                     <ImageOverlay 
                         url={map}
                         bounds={IMAGE_BOUNDS}
